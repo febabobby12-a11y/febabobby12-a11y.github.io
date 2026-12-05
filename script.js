@@ -3,8 +3,8 @@ var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){retur
 var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches,touch=matchMedia("(hover:none)").matches;
 var root=document.documentElement;
 /* theme */
-function curTheme(){return root.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}
-function setMeta(){var m=$('meta[name=theme-color]');if(m)m.content=curTheme()==="dark"?"#121119":"#f7f4ee"}
+function curTheme(){return root.dataset.theme||"dark"}
+function setMeta(){var m=$('meta[name=theme-color]');if(m)m.content=curTheme()==="dark"?"#0a0e1a":"#f6f3ef"}
 $("#theme").onclick=function(){var t=curTheme()==="dark"?"light":"dark";root.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}setMeta()};
 setMeta();
 $("#yr").textContent=new Date().getFullYear();
@@ -20,7 +20,7 @@ else{var t0=performance.now(),D=3000;(function tick(n){if(started)return;var p=M
  p<1?requestAnimationFrame(tick):done()})(t0);
  L.addEventListener("click",done);$("#lskip").onclick=function(e){e.stopPropagation();done()}}
 /* typed */
-var words=["studying computer science","writing Python","drawing and painting","building creative things"],wi=0,ci=0,del=false,el=$("#typed");
+var words=["studying computer science","writing Python","drawing and painting","building creative things","developing full stack at Code Kootu"],wi=0,ci=0,del=false,el=$("#typed");
 if(reduce){el.textContent=words[0]}else(function ty(){var w=words[wi];ci+=del?-1:1;el.textContent=w.slice(0,ci);var d=del?35:75;
  if(!del&&ci===w.length){del=true;d=1400}else if(del&&ci===0){del=false;wi=(wi+1)%words.length;d=350}setTimeout(ty,d)})();
 /* reveal + counts */
